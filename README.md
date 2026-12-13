@@ -1,7 +1,7 @@
 # alanclesio.com
 
 Personal portfolio site — a single-page, zsh terminal–themed page that displays my
-name and skills as a Software Developer.
+name and skills as a Solution Designer.
 
 ## Overview
 
