@@ -295,25 +295,23 @@
     return el;
   }
 
+  const about = `I design and build software that teams can run and maintain.
+My work spans APIs, data pipelines, and cloud platforms.
+I've also led engineering teams through complex migrations.`;
+
   steps.push(() => cmd("whoami"));
   steps.push(() => {
     const wrap = document.createElement("div");
     wrap.className = "reveal";
     wrap.innerHTML =
-      '<h1 class="banner">Alan Clesio</h1>' +
-      '<div class="role">// Software Developer · Full-Stack &amp; Cloud</div>';
+      '<h1 class="banner">Alan Clésio</h1>' +
+      '<div class="role">// Solution Designer · Software Engineering &amp; Cloud Architecture</div>';
     return wrap;
   });
   steps.push(() => spacer());
 
   steps.push(() => cmd("cat about.txt"));
-  steps.push(() =>
-    out(
-      '<span class="muted">I build reliable, well-crafted software — from APIs and data\n' +
-      'pipelines to polished interfaces. I care about clean code,\n' +
-      'good architecture, and shipping things that actually work.</span>'
-    )
-  );
+  steps.push(() => out('<span class="muted">' + about + '</span>'));
   steps.push(() => spacer());
 
   steps.push(() => cmd("./skills.sh --list"));
@@ -337,7 +335,7 @@
     out(
         '<span class="key">email</span>    <span class="val">contact@alanclesio.com</span>\n' +
       '<span class="key">site</span>     <a href="https://alanclesio.com">alanclesio.com</a>\n' +
-      '<span class="key">status</span>   <span class="ok">● available for work</span>'
+      '<span class="key">status</span>   <span class="ok">● open to connecting</span>'
     )
   );
   steps.push(() => spacer());
@@ -391,9 +389,9 @@
         '  <span class="key">help</span>       show this message'
       );
     },
-    whoami() { println('<span class="banner" style="font-size:18px">Alan Clesio</span> <span class="muted">— Software Developer</span>'); },
+    whoami() { println('<span class="banner" style="font-size:18px">Alan Clésio</span> <span class="muted">— Solution Designer</span>'); },
     about() {
-      println('<span class="muted">Full-stack developer focused on clean, maintainable\nsoftware and great developer experience.</span>');
+      println('<span class="muted">' + about + '</span>');
     },
     skills() {
       println('<span class="muted">' + skills.map(s => "• " + s[0] + " (" + s[1] + "%)").join("\n") + "</span>");
