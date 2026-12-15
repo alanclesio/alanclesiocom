@@ -279,7 +279,11 @@
   function cmd(text) {
     const el = document.createElement("div");
     el.className = "line reveal";
-    el.innerHTML = PROMPT + '<span class="cmd">' + text + "</span>";
+    el.innerHTML = PROMPT;
+    const command = document.createElement("span");
+    command.className = "cmd";
+    command.textContent = text;
+    el.appendChild(command);
     return el;
   }
   function out(html, cls) {
@@ -369,7 +373,10 @@ I've also led engineering teams through complex migrations.`;
 
   // ---- Interactive shell ----
   function println(html, cls) {
-    const el = out(html, cls);
+    insertLine(out(html, cls));
+  }
+
+  function insertLine(el) {
     el.style.animationDelay = "0s";
     // insert before the input line group
     const inputLine = document.querySelector(".input-line");
@@ -429,14 +436,19 @@ I've also led engineering teams through complex migrations.`;
       if (e.key !== "Enter") return;
       const raw = input.value.trim();
       const value = raw.toLowerCase();
-      // echo the typed command
-      println(PROMPT + '<span class="cmd">' + (raw || "") + "</span>");
+      insertLine(cmd(raw));
       input.value = "";
       if (!value) return;
-      const fn = COMMANDS[value];
-      if (fn) fn();
-      else println('<span class="muted">zsh: command not found: ' + raw +
-        ' — try <span class="key">help</span></span>');
+      if (Object.prototype.hasOwnProperty.call(COMMANDS, value)) {
+        COMMANDS[value]();
+      } else {
+        const error = out("", "muted");
+        const hint = document.createElement("span");
+        hint.className = "key";
+        hint.textContent = "help";
+        error.append("zsh: command not found: " + raw + " — try ", hint);
+        insertLine(error);
+      }
       input.scrollIntoView({ block: "nearest" });
     });
   }
